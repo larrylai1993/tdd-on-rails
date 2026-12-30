@@ -1,6 +1,6 @@
 ---
 name: tdd-on-rails
-description: Ruby on Rails 專案的 TDD 流程守則：主對話定規格，測試和實作交給兩個互相看不到的 subagent，合併後故意改壞 code 檢查漏測，再開真的網頁操作，最後才 PR。當使用者要開發新功能、調整既有行為、修 bug、重構，或請你「照流程走 / 用 TDD 做」時套用。只適用 Rails 專案（Gemfile 裡有 rails），不適用純查詢、純說明、或一行字的瑣碎修改。
+description: Ruby on Rails 專案的 TDD 流程守則：主對話定規格，測試和實作交給兩個互相看不到的 subagent，合併後故意改壞 code 檢查漏測，再開真的網頁操作，最後才 PR。當使用者要開發新功能、調整既有行為、修 bug、重構，或請你「照流程走 / 用 TDD 做」時套用。只適用 Rails 專案（Gemfile 裡有 rails），不適用純查詢、純說明、或一行字的瑣碎修改。 TDD workflow for Ruby on Rails projects only. Use when the user asks to build a feature, change existing behavior, fix a bug, refactor, or "do it with TDD". Not for questions, explanations, or one-line edits.
 hooks:
   Stop:
     - hooks:
@@ -12,6 +12,8 @@ hooks:
 # TDD on Rails
 
 只適用 Ruby on Rails 專案。Gemfile 裡沒有 rails 就告訴使用者這個流程不適用，不要硬套。
+
+用使用者的語言回覆，產出的規格、測試描述、commit 和 PR 也一樣，除非專案另有慣例。
 
 ## 核心規則（Core Rule）
 
