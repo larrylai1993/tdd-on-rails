@@ -1,28 +1,30 @@
-# tdd-dev-process
+# TDD on Rails
 
-給 Claude Code 用的 Ruby / Rails 開發流程，加上一份由程式檢查的完成清單。測試沒跑、畫面沒驗、lint 沒過，AI 就不能說做完，也不能開 PR。
+給 Claude Code 用的 Ruby on Rails TDD 流程，加上一份由程式檢查的完成清單。測試沒跑、畫面沒驗、lint 沒過，AI 就不能說做完，也不能開 PR。
 
 ## 快速安裝
 
 ```bash
-git clone https://github.com/larrylai1993/tdd-dev-process.git ~/.claude/skills/tdd-dev-process
-python3 ~/.claude/skills/tdd-dev-process/install.py
+git clone https://github.com/larrylai1993/tdd-on-rails.git ~/.claude/skills/tdd-on-rails
+python3 ~/.claude/skills/tdd-on-rails/install.py
 ```
 
 裝完開一個新的 Claude Code session，輸入：
 
 ```
-/tdd-dev-process 訂單列表要可以依日期篩選
+/tdd-on-rails 訂單列表要可以依日期篩選
 ```
 
 第二行指令會在 `~/.claude/settings.json` 加一個 hook，用來在開 PR 前檢查。它會先備份，不會動到其他設定，重複跑也不會多加。
+
+只適用 Rails 專案，流程以 RSpec、RuboCop、migration 為前提。
 
 需要 `git`、Python 3.9 以上、[GitHub CLI](https://cli.github.com/) 2.99.0 以上（要能用 `gh pr create --attach` 上傳截圖）。目前只在 macOS 上用過，Windows 不支援。
 
 | 要做什麼 | 指令 |
 |---|---|
-| 更新 | `git -C ~/.claude/skills/tdd-dev-process pull` |
-| 移除 | `python3 ~/.claude/skills/tdd-dev-process/install.py --uninstall`，再刪掉資料夾 |
+| 更新 | `git -C ~/.claude/skills/tdd-on-rails pull` |
+| 移除 | `python3 ~/.claude/skills/tdd-on-rails/install.py --uninstall`，再刪掉資料夾 |
 
 ## 流程長怎樣
 
@@ -50,7 +52,7 @@ python3 ~/.claude/skills/tdd-dev-process/install.py
 看目前做到哪，在專案裡跑：
 
 ```bash
-python3 ~/.claude/skills/tdd-dev-process/scripts/gate.py status
+python3 ~/.claude/skills/tdd-on-rails/scripts/gate.py status
 ```
 
 ## 個人設定（可以不做）

@@ -1,15 +1,17 @@
 ---
-name: tdd-dev-process
-description: Ruby / Rails 功能開發的 TDD 流程守則：主對話定規格，測試和實作交給兩個互相看不到的 subagent，合併後故意改壞 code 檢查漏測，再開真的網頁操作，最後才 PR。當使用者要開發新功能、調整既有行為、修 bug、重構，或請你「照流程走 / 用 TDD 做」時套用。不適用純查詢、純說明、或一行字的瑣碎修改。
+name: tdd-on-rails
+description: Ruby on Rails 專案的 TDD 流程守則：主對話定規格，測試和實作交給兩個互相看不到的 subagent，合併後故意改壞 code 檢查漏測，再開真的網頁操作，最後才 PR。當使用者要開發新功能、調整既有行為、修 bug、重構，或請你「照流程走 / 用 TDD 做」時套用。只適用 Rails 專案（Gemfile 裡有 rails），不適用純查詢、純說明、或一行字的瑣碎修改。
 hooks:
   Stop:
     - hooks:
         - type: command
-          command: 'python3 -B "$HOME/.claude/skills/tdd-dev-process/scripts/gate.py" hook-stop'
+          command: 'f="$HOME/.claude/skills/tdd-on-rails/scripts/gate.py"; [ ! -f "$f" ] || python3 -B "$f" hook-stop'
           timeout: 60
 ---
 
-# TDD 開發流程（Ruby / Rails）
+# TDD on Rails
+
+只適用 Ruby on Rails 專案。Gemfile 裡沒有 rails 就告訴使用者這個流程不適用，不要硬套。
 
 ## 核心規則（Core Rule）
 
@@ -31,7 +33,7 @@ hooks:
 做了什麼要用腳本記錄，不是自己說做完就算。回覆前 hook 會檢查，缺項就不能結束；`gh pr create` 前會再檢查一次。
 
 ```bash
-G=~/.claude/skills/tdd-dev-process/scripts/gate.py
+G=~/.claude/skills/tdd-on-rails/scripts/gate.py
 python3 $G init --cases 4                       # 規格確認、切好 branch 後，照案例表列數建立
 python3 $G run spec -- bundle exec rspec spec/path/to/xxx_spec.rb
 python3 $G mutate app/x.rb --old 'a > b' --new 'a >= b' -- bundle exec rspec spec/path/to/xxx_spec.rb

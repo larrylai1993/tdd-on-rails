@@ -9,15 +9,16 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOME = os.path.expanduser("~/.claude")
-EXPECTED = os.path.join(HOME, "skills", "tdd-dev-process")
+EXPECTED = os.path.join(HOME, "skills", "tdd-on-rails")
 SETTINGS = os.path.realpath(os.path.join(HOME, "settings.json"))
-MARK = "tdd-dev-process/scripts/gate.py"
+MARK = "tdd-on-rails/scripts/gate.py"
 ENTRY = {
     "matcher": "Bash",
     "hooks": [{
         "type": "command",
         "if": "Bash(gh *)",
-        "command": 'python3 -B "$HOME/.claude/skills/%s" hook-pr' % MARK,
+        # 檔案不在時要放行：python3 找不到檔案會回 2，Claude Code 會當成擋下
+        "command": 'f="$HOME/.claude/skills/%s"; [ ! -f "$f" ] || python3 -B "$f" hook-pr' % MARK,
         "timeout": 60,
     }],
 }
@@ -58,7 +59,7 @@ def main():
         if raw:
             shutil.copymode(SETTINGS, tmp)
         os.replace(tmp, SETTINGS)
-        print("已移除開 PR 前的檢查，要整個刪掉就再刪 " + EXPECTED if remove else "裝好了。開新的 Claude Code session，輸入 /tdd-dev-process 就能用")
+        print("已移除開 PR 前的檢查，要整個刪掉就再刪 " + EXPECTED if remove else "裝好了。開新的 Claude Code session，輸入 /tdd-on-rails 就能用")
     if not remove:
         for tool in ("git", "gh"):
             if not shutil.which(tool):

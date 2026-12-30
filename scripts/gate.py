@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tdd-dev-process 的完成清單。用法：gate.py help"""
+"""tdd-on-rails 的完成清單。用法：gate.py help"""
 import contextlib
 import fcntl
 import hashlib
@@ -398,7 +398,7 @@ def hook_stop(payload):
     if busy:
         return say(systemMessage="背景工作還在跑，TDD 清單還缺：\n" + missing)
     say(decision="block", reason=(
-        "tdd-dev-process 清單還沒完成，不能結束：\n%s\n\n"
+        "tdd-on-rails 清單還沒完成，不能結束：\n%s\n\n"
         "繼續做完並用 %s 記錄（gate.py help 看用法）。"
         "真的要等使用者決定才能往下，跑 gate.py wait \"在等什麼\"；做不到的用 gate.py skip 寫原因。"
         "不要為了停下來而用 wait 或 skip。" % (missing, ME)))
@@ -433,7 +433,7 @@ def hook_pr(payload):
     if why.strip():
         return say(hookSpecificOutput={
             "hookEventName": "PreToolUse", "permissionDecision": "deny",
-            "permissionDecisionReason": "tdd-dev-process 清單沒過，先不能開 PR：\n" + why.strip() + "\n用 " + ME + " 記錄。"})
+            "permissionDecisionReason": "tdd-on-rails 清單沒過，先不能開 PR：\n" + why.strip() + "\n用 " + ME + " 記錄。"})
     with editing(repo) as e:
         e["pr_expected"] = True
 
